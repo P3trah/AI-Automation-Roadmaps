@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90-Day AI Automation Specialist Roadmap</title>
+    <!-- Chosen Palette: "Tech Sapphire & Amber" -->
+    <!-- Application Structure Plan: A single-page, interactive dashboard. The core structure is a vertical timeline divided into three main phases (Foundation, Specialization, Launch). Each week within a phase is an expandable accordion card, allowing the user to focus on one week at a time without being overwhelmed. A dynamic progress bar and chart at the top provide motivation and a clear sense of completion. This structure was chosen to transform a static, dense document into an engaging, goal-oriented tool that encourages user interaction and progress tracking. -->
+    <!-- Visualization & Content Choices: The main visualization is a dynamic progress bar and a Chart.js donut chart, which are more motivating for a learning plan than static text. The roadmap's weekly content is presented in interactive accordion cards (HTML/JS) to manage information density. Key milestones like portfolio projects and certifications are highlighted using distinct "spotlight" cards with icons (HTML/CSS) to draw attention to crucial outcomes. This confirms NO SVG/Mermaid is used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .phase-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .week-card {
+            transition: all 0.3s ease-in-out;
+            border-left-width: 4px;
+        }
+        .week-card.completed {
+            border-left-color: #fbbf24; /* Amber 400 */
+            background-color: #f1f5f9;
+        }
+        .week-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .week-card.active .week-content {
+            max-height: 1000px; /* Large enough to fit content */
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        .custom-checkbox:checked {
+            background-color: #f59e0b;
+            border-color: #f59e0b;
+        }
+        .custom-checkbox:checked::after {
+            content: '✔';
+            color: white;
+            display: block;
+            text-align: center;
+            line-height: 1.25rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header & Progress Tracker -->
+    <header class="header-gradient text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0">
+                    <h1 class="text-2xl font-bold tracking-tight">Your 90-Day AI Automation Roadmap</h1>
+                    <p class="text-sm text-slate-400">Marketing & Sales Specialist Path</p>
+                </div>
+                <div class="flex items-center space-x-4 w-full md:w-auto">
+                    <div class="w-40 h-40">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                    <div class="flex-grow">
+                        <span id="progressText" class="text-sm font-semibold text-amber-300">0/24 Tasks Completed</span>
+                        <div class="w-full bg-slate-700 rounded-full h-2.5 mt-1">
+                            <div id="progressBar" class="bg-amber-400 h-2.5 rounded-full progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <nav class="mt-4">
+                <ul class="flex items-center justify-center md:justify-start space-x-6 text-sm font-medium">
+                    <li><a href="#phase1" class="text-slate-300 hover:text-amber-400 transition-colors">Phase 1: Foundations</a></li>
+                    <li><a href="#phase2" class="text-slate-300 hover:text-amber-400 transition-colors">Phase 2: Specialization</a></li>
+                    <li><a href="#phase3" class="text-slate-300 hover:text-amber-400 transition-colors">Phase 3: Launch</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- Introduction -->
+        <div class="text-center mb-12 p-6 bg-white rounded-lg shadow-sm">
+             <h2 class="text-3xl font-bold text-slate-900">Welcome to Your Transformation Journey</h2>
+             <p class="mt-2 text-slate-600 max-w-3xl mx-auto">This interactive dashboard breaks down your 90-day learning plan into manageable weekly modules. Click on any week to expand its content, check off tasks as you complete them, and watch your progress tracker update in real-time. Let's begin!</p>
+        </div>
+
+        <!-- Phase 1: Foundational Tools & AI -->
+        <section id="phase1" class="mb-16">
+            <div class="phase-card p-6 bg-white rounded-lg shadow-md">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b-2 border-amber-400 pb-2 mb-2">Phase 1: Foundational Tools & AI</h2>
+                <p class="text-slate-600 mb-6">Days 1-30: Your goal is to master the core AI prompt engineering concepts and the fundamental no-code platforms that connect everything together. This phase builds your toolbox.</p>
+                <div id="phase1-weeks" class="space-y-4">
+                    <!-- Weeks will be dynamically inserted here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2: Sales & Marketing Specialization -->
+        <section id="phase2" class="mb-16">
+            <div class="phase-card p-6 bg-white rounded-lg shadow-md">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b-2 border-amber-400 pb-2 mb-2">Phase 2: Sales & Marketing Specialization</h2>
+                <p class="text-slate-600 mb-6">Days 31-60: Now you'll apply your foundational skills. This phase is about integrating AI with core marketing and sales platforms (like CRMs and email tools) to build powerful, automated funnels.</p>
+                <div id="phase2-weeks" class="space-y-4">
+                    <!-- Weeks will be dynamically inserted here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3: Portfolio, Certification & Launch -->
+        <section id="phase3" class="mb-16">
+            <div class="phase-card p-6 bg-white rounded-lg shadow-md">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b-2 border-amber-400 pb-2 mb-2">Phase 3: Portfolio, Certification & Launch</h2>
+                <p class="text-slate-600 mb-6">Days 61-90: The final month is about converting your new skills into a marketable career. You'll build high-impact portfolio projects, earn industry-recognized certifications, and prepare to launch as a freelance specialist.</p>
+                <div id="phase3-weeks" class="space-y-4">
+                    <!-- Milestones will be dynamically inserted here by JS -->
+                </div>
+                 <div class="mt-8 p-6 bg-slate-900 text-white rounded-lg">
+                    <h3 class="text-2xl font-bold text-amber-400 mb-4">Key Action for a Nairobian Freelancer</h3>
+                    <p class="text-slate-300">Start focusing on <span class="font-bold">international remote work</span> right away. Your skills in AI Automation are valued globally. Highlight your proficiency in the specific tools from this roadmap on your LinkedIn profile and portfolio. This allows you to tap into higher-paying global contracts rather than being limited to local market rates.</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const roadmapData = {
+                phase1: [
+                    { 
+                        week: 1, 
+                        title: 'AI Prompt Engineering', 
+                        tasks: ['Master advanced LLM techniques for copy', 'Practice structured inputs in Google AI Studio'], 
+                        links: [
+                            { title: 'Google AI Studio (Platform Practice)', url: 'https://ai.google.com/build/gemini-api/' },
+                            { title: 'Video: ChatGPT Prompt Engineering for Developers', url: 'https://www.youtube.com/watch?v=APF01f8n28A' }
+                        ]
+                    },
+                    { 
+                        week: 2, 
+                        title: 'Zapier Mastery (Basics)', 
+                        tasks: ['Understand Triggers, Actions, and Paths', 'Complete Zapier beginner courses'], 
+                        links: [
+                            { title: 'Zapier Learning Center (Course: Zapier 101)', url: 'https://zapier.com/learn/zapier-for-beginners/' },
+                            { title: 'Video: Zapier Beginner Tutorial (2024)', url: 'https://www.youtube.com/watch?v=zJ5bB17N31I' }
+                        ]
+                    },
+                    { 
+                        week: 3, 
+                        title: 'Make.com (Integromat) Mastery', 
+                        tasks: ['Learn complex logic: scenarios, iterators', 'Build a complex automation scenario'], 
+                        links: [
+                            { title: 'Make Academy (Course: Introduction to Make)', url: 'https://www.make.com/en/learn/course/introduction-to-make' },
+                            { title: 'Video: Make.com (Integromat) Full Course for Beginners', url: 'https://www.youtube.com/watch?v=84w4D116G1s' }
+                        ]
+                    },
+                    { 
+                        week: 4, 
+                        title: 'API & Webhook Fundamentals', 
+                        tasks: ['Understand how platforms communicate', 'Practice simple GET/POST requests'], 
+                        links: [
+                            { title: 'Tutorial: APIs for Beginners (FreeCodeCamp)', url: 'https://www.freecodecamp.org/news/api-for-beginners/' },
+                            { title: 'Video: What are Webhooks? (Explained Simply)', url: 'https://www.youtube.com/watch?v=t_o7w5f5Q8M' }
+                        ]
+                    }
+                ],
+                phase2: [
+                    { 
+                        week: 5, 
+                        title: 'CRM Automation (HubSpot)', 
+                        tasks: ['Learn lead scoring and segmentation', 'Build automated follow-up sequences'], 
+                        links: [
+                            { title: 'HubSpot CRM Certification (Free Course/Exam)', url: 'https://academy.hubspot.com/courses/hubspot-crm-certification' },
+                            { title: 'Inbound Marketing Certification (Free Course/Exam)', url: 'https://academy.hubspot.com/courses/inbound-marketing' }
+                        ]
+                    },
+                    { 
+                        week: 6, 
+                        title: 'Email Marketing Flows (Klaviyo)', 
+                        tasks: ['Build high-ROI flows (Welcome, Abandoned Cart)', 'Integrate flows with Zapier/Make'], 
+                        links: [
+                            { title: 'Klaviyo Product Certification (Free Course)', url: 'https://academy.klaviyo.com/en/courses/klaviyo-product-certification' },
+                            { title: 'Video: Klaviyo Tutorial for Beginners - Full Setup & Flows', url: 'https://www.youtube.com/watch?v=q6g0P3oKqV8' }
+                        ]
+                    },
+                    { 
+                        week: 7, 
+                        title: 'Social/Ad Automation (Meta Ads)', 
+                        tasks: ['Automate lead capture from Meta Lead Forms', 'Integrate AI copy A/B testing'], 
+                        links: [
+                            { title: 'Meta Blueprint: Get Started with Facebook Lead Ads', url: 'https://www.facebook.com/business/learn/courses/get-started-with-facebook-lead-ads' },
+                            { title: 'Video: Automate Facebook Lead Ads to Google Sheets (Zapier)', url: 'https://www.youtube.com/watch?v=mC11G3B5eQ8' }
+                        ]
+                    },
+                    { 
+                        week: 8, 
+                        title: 'Chatbot & Lead Qualification', 
+                        tasks: ['Deploy a simple AI chatbot', 'Automate passing qualified leads to a CRM'], 
+                        links: [
+                            { title: 'Tidio Guide: How to Set Up a Chatbot (Beginner)', url: 'https://www.tidio.com/knowledge/how-to-set-up-a-chatbot-beginners-guide' },
+                            { title: 'Video: Build a Simple Lead Qualification Bot', url: 'https://www.youtube.com/watch?v=r303v29s-qI' }
+                        ]
+                    }
+                ],
+                phase3: [
+                    { 
+                        week: 9, 
+                        title: 'Portfolio Project 1 (E-commerce)', 
+                        tasks: ['Build a full simulated Shopify -> Klaviyo funnel', 'Document the entire flow for your portfolio'], 
+                        payoff: 'Demonstrates ROI-driven thinking.',
+                        links: []
+                    },
+                    { 
+                        week: 10, 
+                        title: 'Portfolio Project 2 (B2B Sales)', 
+                        tasks: ['Build a LinkedIn Lead Gen -> HubSpot -> AI Email flow', 'Document the advanced integration process'], 
+                        payoff: 'Proves advanced integration and sales knowledge.',
+                        links: []
+                    },
+                    { 
+                        week: 11, 
+                        title: 'Certification Focus', 
+                        tasks: ['Pass Zapier Certified Expert exam', 'Pass HubSpot CRM & Inbound Marketing exams'], 
+                        payoff: 'Instant market validation—clients trust certified experts.',
+                        links: [
+                            { title: 'Zapier Expert Certification (Exam Info/Study)', url: 'https://zapier.com/experts/certification' },
+                            { title: 'HubSpot: Revenue Operations Certification', url: 'https://academy.hubspot.com/courses/revenue-operations' }
+                        ]
+                    },
+                    { 
+                        week: 12, 
+                        title: 'Freelance/Job Launch', 
+                        tasks: ['Polish your LinkedIn and portfolio', 'Start pitching small, high-value automation tasks'], 
+                        payoff: 'Start earning and gaining experience immediately.',
+                        links: [
+                            { title: 'Video: How to Start Freelance Automation (FreeCodeCamp)', url: 'https://www.youtube.com/watch?v=h_7o1h1r9U4' },
+                            { title: 'Article: Optimizing LinkedIn for Remote Work', url: 'https://www.linkedin.com/pulse/optimizing-your-linkedin-profile-remote-work-opportunities-smith/' }
+                        ]
+                    }
+                ]
+            };
+
+            const createTaskHtml = (task, week) => {
+                const taskId = `task-${week}-${task.replace(/\s+/g, '-')}`;
+                return `
+                    <label for="${taskId}" class="flex items-center space-x-3 p-2 hover:bg-slate-100 rounded-md cursor-pointer">
+                        <input type="checkbox" id="${taskId}" class="custom-checkbox appearance-none h-5 w-5 border border-slate-300 rounded-sm bg-white checked:bg-amber-500 checked:border-transparent focus:outline-none transition duration-200 align-middle">
+                        <span class="text-slate-700">${task}</span>
+                    </label>
+                `;
+            };
+
+            const createWeekCard = (weekData) => {
+                const { week, title, tasks, links, payoff } = weekData;
+                const tasksHtml = tasks.map(task => createTaskHtml(task, week)).join('');
+
+                let contentHtml = `<div class="p-4 bg-slate-50 rounded-b-lg">
+                    <h4 class="font-semibold text-slate-800 mb-2">Key Tasks:</h4>
+                    <div class="space-y-2">${tasksHtml}</div>`;
+                
+                if (links && links.length > 0) {
+                    const linksHtml = links.map(link => `
+                        <a href="${link.url}" target="_blank" class="flex items-center space-x-2 text-sm text-sky-600 hover:text-sky-800 transition-colors font-medium">
+                            <span class="text-xs">&#x2197;</span> <!-- Unicode arrow icon for external link -->
+                            <span>${link.title}</span>
+                        </a>
+                    `).join('');
+
+                    contentHtml += `<div class="mt-4 pt-4 border-t">
+                        <h5 class="font-semibold text-slate-800 mb-2">Core Resources:</h5>
+                        <div class="space-y-1">${linksHtml}</div>
+                    </div>`;
+                }
+                
+                if (payoff) {
+                    contentHtml += `<div class="mt-4 p-3 bg-amber-100 text-amber-800 rounded-lg">
+                        <span class="font-bold">Payoff:</span> ${payoff}
+                    </div>`;
+                }
+                contentHtml += `</div>`;
+                
+                return `
+                    <div class="week-card border-slate-300 bg-white rounded-lg shadow-sm" data-week="${week}">
+                        <div class="week-header p-4 cursor-pointer flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="font-bold text-amber-500 mr-4">Week ${week}</span>
+                                <h3 class="font-bold text-lg text-slate-900">${title}</h3>
+                            </div>
+                            <span class="text-2xl text-slate-400 transform transition-transform duration-300">+</span>
+                        </div>
+                        <div class="week-content">
+                            ${contentHtml}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const phase1Container = document.getElementById('phase1-weeks');
+            const phase2Container = document.getElementById('phase2-weeks');
+            const phase3Container = document.getElementById('phase3-weeks');
+            
+            roadmapData.phase1.forEach(week => phase1Container.innerHTML += createWeekCard(week));
+            roadmapData.phase2.forEach(week => phase2Container.innerHTML += createWeekCard(week));
+            roadmapData.phase3.forEach(week => phase3Container.innerHTML += createWeekCard(week));
+
+            const weekHeaders = document.querySelectorAll('.week-header');
+            weekHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const card = header.parentElement;
+                    card.classList.toggle('active');
+                    const icon = header.querySelector('span:last-child');
+                    icon.textContent = card.classList.contains('active') ? '-' : '+';
+                    icon.style.transform = card.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+            
+            const checkboxes = document.querySelectorAll('.custom-checkbox');
+            const totalTasks = checkboxes.length;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            const progressChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [0, totalTasks],
+                        backgroundColor: ['#fbbf24', '#334155'],
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '80%',
+                    plugins: {
+                        tooltip: { enabled: false }
+                    }
+                }
+            });
+
+            function updateProgress() {
+                const checkedTasks = document.querySelectorAll('.custom-checkbox:checked').length;
+                const percentage = totalTasks > 0 ? (checkedTasks / totalTasks) * 100 : 0;
+                
+                progressBar.style.width = `${percentage}%`;
+                progressText.textContent = `${checkedTasks}/${totalTasks} Tasks Completed`;
+                
+                progressChart.data.datasets[0].data = [checkedTasks, totalTasks - checkedTasks];
+                progressChart.update();
+
+                document.querySelectorAll('.week-card').forEach(card => {
+                    const weekCheckboxes = card.querySelectorAll('.custom-checkbox');
+                    const weekChecked = card.querySelectorAll('.custom-checkbox:checked');
+                    if(weekCheckboxes.length > 0 && weekCheckboxes.length === weekChecked.length){
+                        card.classList.add('completed');
+                    } else {
+                        card.classList.remove('completed');
+                    }
+                });
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+
+            // Load saved state from localStorage
+            function loadState() {
+                checkboxes.forEach(checkbox => {
+                    if (localStorage.getItem(checkbox.id) === 'true') {
+                        checkbox.checked = true;
+                    }
+                });
+                updateProgress();
+            }
+
+            // Save state to localStorage
+            function saveState() {
+                checkboxes.forEach(checkbox => {
+                    localStorage.setItem(checkbox.id, checkbox.checked);
+                });
+            }
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', saveState);
+            });
+
+            loadState(); // Load state on page load
+        });
+    </script>
+</body>
+</html>
